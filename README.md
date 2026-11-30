@@ -58,19 +58,25 @@ O Docker Compose irá organizar os serviços e facilitar a inicialização dos c
 •	services.tests: define o serviço dedicado à execução dos testes, apontando para o estágio test-runner e executando npm test em um ambiente isolado.
 
 ## Comandos de execução:
-Bash
-Rodar os testes localmente
+```bash
+# Rodar os testes localmente
 npm test
-Construir as imagens e executar o serviço de testes:
+
+# Construir as imagens e executar o serviço de testes
 docker compose up --build tests
-Subir a aplicação web em segundo plano (porta http://localhost:8080):
+
+# Subir a aplicação web em segundo plano (porta http://localhost:8080)
 docker compose up -d app
-Verificar o status dos contêineres:
+
+# Verificar o status dos contêineres
 docker compose ps
-Acompanhar os logs da aplicação:
+
+# Acompanhar os logs da aplicação
 docker compose logs -f app
-Parar e remover os contêineres e a rede criada:
+
+# Parar e remover os contêineres e a rede criada
 docker compose down
+```
 
 
 
