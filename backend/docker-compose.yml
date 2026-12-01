@@ -1,0 +1,20 @@
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+      target: runtime
+    container_name: sistema-gestao-tarefas-app
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+
+  tests:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+      target: test-runner
+    container_name: sistema-gestao-tarefas-tests
+    command: ["npm", "test"]

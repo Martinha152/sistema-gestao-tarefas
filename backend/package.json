@@ -1,0 +1,28 @@
+{
+  "name": "sistema-gestao-tarefas-backend",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:push": "npx prisma db push",
+    "db:studio": "npx prisma studio",
+    "test:unit": "node --test tests/unit.test.js",
+    "test:functional": "node --test tests/functional.test.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.4.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "jsdom": "^25.0.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
+    "prisma": "^6.4.1"
+  }
+}
