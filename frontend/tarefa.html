@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Autenticação - DevOps</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+        <section id="tarefas-section" class="hidden">
+            <div class="tarefas-header">
+                <h2>Minhas Tarefas</h2>
+                <button type="button" id="btn-logout" class="btn">Sair</button>
+            </div>
+
+            <form id="formTarefa">
+                <div class="input-group">
+                    <label for="tarefa-titulo">Título</label>
+                    <input type="text" id="tarefa-titulo" name="tarefa-titulo" required placeholder="Ex.: Revisar documentação">
+                </div>
+
+                <div class="input-group">
+                    <label for="tarefa-descricao">Descrição</label>
+                    <input type="text" id="tarefa-descricao" name="tarefa-descricao" placeholder="Detalhes opcionais">
+                </div>
+
+                <div class="input-group">
+                    <label for="tarefa-prioridade">Prioridade</label>
+                    <select id="tarefa-prioridade" name="tarefa-prioridade">
+                        <option value="baixa">Baixa</option>
+                        <option value="media" selected>Média</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Adicionar Tarefa</button>
+            </form>
+
+
+            <ul id="lista-tarefas"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

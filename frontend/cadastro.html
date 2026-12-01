@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Autenticação - DevOps</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div class="container">
+        <!-- Formulário de Cadastro -->
+        <div class="form-box" id="cadastro-form">
+
+
+            <h2>Cadastro</h2>
+
+
+            <form id="formCadastro">
+
+
+                <div class="input-group">
+                    <label for="nome-cadastro">Nome</label>
+                    <input type="text" id="nome-cadastro" name="nome-cadastro" required placeholder="Seu nome completo">
+                </div>
+
+
+                <div class="input-group">
+                    <label for="cpf-cadastro">CPF</label>
+                    <input type="text" id="cpf-cadastro" name="cpf-cadastro" placeholder="000.000.000-00">
+                </div>
+
+
+                <div class="input-group">
+                    <label for="endereco-cadastro">Endereço</label>
+                    <input type="text" id="endereco-cadastro" name="endereco-cadastro" placeholder="Rua, número, bairro">
+                </div>
+
+
+                <div class="input-group">
+                    <label for="telefone-cadastro">Telefone</label>
+                    <input type="text" id="telefone-cadastro" name="telefone-cadastro" placeholder="(00) 00000-0000">
+                </div>
+
+
+                <div class="input-group">
+                    <label for="cadastro-email">E-mail</label>
+                    <input type="email" id="cadastro-email" name="cadastro-email" required placeholder="seu@email.com">
+                </div>
+
+
+                <div class="input-group">
+                    <label for="cadastro-senha">Senha</label>
+                    <input type="password" id="cadastro-senha" name="cadastro-senha" required placeholder="******">
+                </div>
+
+
+                <div class="input-group">
+                    <label for="cadastro-senha2">Confirme sua senha</label>
+                    <input type="password" id="cadastro-senha2" name="cadastro-senha2" required placeholder="******">
+                </div>
+
+
+                <button type="submit" class="btn">Confirmar</button>
+
+
+            </form>
+
+
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
