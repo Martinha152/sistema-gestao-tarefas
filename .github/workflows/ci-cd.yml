@@ -54,8 +54,8 @@ jobs:
       - name: Build e Push da imagem Docker (estágio runtime)
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./Dockerfile
+          context: ./backend
+          file: ./backend/Dockerfile
           target: runtime
           push: true
           tags: |
