@@ -22,9 +22,11 @@ jobs:
           node-version: "22"
 
       - name: Instalar dependências
+        working-directory: ./backend
         run: npm install
 
       - name: Executar testes unitários e funcionais
+        working-directory: ./backend
         run: npm test
 
   build-and-push:
@@ -55,4 +57,3 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/sistema-gestao-tarefas:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/sistema-gestao-tarefas:${{ github.sha }}
-
