@@ -23,7 +23,7 @@ jobs:
 
       - name: Instalar dependências
         working-directory: ./backend
-        run: npm install
+        run: npm ci
 
       - name: Executar testes unitários e funcionais
         working-directory: ./backend
