@@ -54,11 +54,10 @@ jobs:
       - name: Build e Push da imagem Docker (estágio runtime)
         uses: docker/build-push-action@v6
         with:
-          context: ./backend
+          context: .
           file: ./backend/Dockerfile
           target: runtime
           push: true
           tags: |
             ghcr.io/martinha152/sistema-gestao-tarefas:latest
             ghcr.io/martinha152/sistema-gestao-tarefas:${{ github.sha }}
-
