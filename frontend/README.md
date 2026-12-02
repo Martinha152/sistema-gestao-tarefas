@@ -50,31 +50,39 @@ O Dockerfile contém as instruções necessárias para montar os ambientes de ex
 •	WORKDIR /usr/share/nginx/html e COPY index.html cadastro.html style.css script.js ./: define a pasta onde o Nginx disponibiliza os arquivos e copia para ela as páginas HTML, o arquivo de estilos CSS e o código JavaScript da aplicação; e
 •	EXPOSE 80 e CMD ["nginx", "-g", "daemon off;"]: indica que a aplicação utiliza a porta 80 para acesso HTTP e inicia o servidor Nginx, mantendo-o em execução dentro do contêiner.
 
-O Docker Compose irá organizar os serviços e facilitar a inicialização dos contêineres. Docker Compose foi utilizado para organizar a execução do projeto em dois serviços: um para disponibilizar a aplicação no navegador e outro para executar os testes automatizados. Assim, cada serviço possui uma função específica dentro do projeto.
+O Docker Compose organiza a execução da interface web, da API, do banco PostgreSQL e dos testes automatizados.
 
-•	services.app: define o serviço da aplicação web, construindo o estágio runtime do Dockerfile no contexto atual (.);
-•	container_name: sistema-gestao-tarefas-app e ports: ["8080:80"]: nomeia o contêiner e mapeia a porta 8080 da máquina hospedeira para a porta 80 do Nginx no contêiner;
-•	restart: unless-stopped: garante que o contêiner da aplicação seja reiniciado automaticamente em caso de falha, exceto se parado manualmente; e
-•	services.tests: define o serviço dedicado à execução dos testes, apontando para o estágio test-runner e executando npm test em um ambiente isolado.
+•	services.app: disponibiliza a interface web na porta 8080;
+•	services.api: inicia a API na porta 3000 e aplica o schema Prisma ao banco antes de iniciar;
+•	services.db: inicia o PostgreSQL na porta local 5432 e mantém os dados em um volume Docker; e
+•	services.tests: executa os testes automatizados em um ambiente isolado.
 
 ## Comandos de execução:
 ```bash
+# Os comandos Docker Compose devem ser executados na pasta backend
+cd backend
+
+# Crie .env.local a partir de .env.example e configure as credenciais locais
+
 # Rodar os testes localmente
 npm test
 
 # Construir as imagens e executar o serviço de testes
 docker compose up --build tests
 
-# Subir a aplicação web em segundo plano (porta http://localhost:8080)
-docker compose up -d app
+# Subir a aplicação, API e banco em segundo plano
+docker compose up -d --build app
+
+# Interface: http://localhost:8080
+# API: http://localhost:3000/health
 
 # Verificar o status dos contêineres
 docker compose ps
 
-# Acompanhar os logs da aplicação
-docker compose logs -f app
+# Acompanhar os logs
+docker compose logs -f app api db
 
-# Parar e remover os contêineres e a rede criada
+# Parar os contêineres e a rede (mantém os dados do banco)
 docker compose down
 ```
 

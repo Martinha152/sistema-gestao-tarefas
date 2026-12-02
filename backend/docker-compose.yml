@@ -9,7 +9,41 @@ services:
     ports:
       - "8080:80"
     restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
 
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+      target: test-runner
+    container_name: sistema-gestao-tarefas-api
+    command: ["sh", "-c", "npx prisma db push && npm start"]
+    env_file:
+      - .env.local
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    container_name: sistema-gestao-tarefas-db
+    env_file:
+      - .env.local
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
 
   tests:
     build:
@@ -18,3 +52,6 @@ services:
       target: test-runner
     container_name: sistema-gestao-tarefas-tests
     command: ["npm", "test"]
+
+volumes:
+  postgres-data:
