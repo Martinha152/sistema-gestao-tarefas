@@ -1,10 +1,10 @@
-const express = require('express');
-const prisma = require('../db/prisma');
-const autenticarToken = require('../middleware/auth');
-const {
+import express from 'express';
+import prisma from '../db/prisma.js';
+import autenticarToken from '../middleware/auth.js';
+import {
   extrairDadosTarefa,
   formatarTarefa,
-} = require('../utils/normalizers');
+} from '../utils/normalizers.js';
 
 
 const router = express.Router();
@@ -128,4 +128,4 @@ router.delete('/:id', async (req, res, next) => {
 });
 
 
-module.exports = router;
+export default router;

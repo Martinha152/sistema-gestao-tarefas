@@ -1,10 +1,9 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
 
-
-const authRoutes = require('./routes/auth.routes');
-const tarefasRoutes = require('./routes/tarefas.routes');
+import authRoutes from './routes/auth.routes.js';
+import tarefasRoutes from './routes/tarefas.routes.js';
 
 
 const app = express();

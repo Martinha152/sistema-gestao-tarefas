@@ -83,7 +83,7 @@ function formatarTarefa(tarefa) {
 }
 
 
-module.exports = {
+export {
   extrairCredenciaisRegisto,
   extrairCredenciaisLogin,
   extrairDadosTarefa,

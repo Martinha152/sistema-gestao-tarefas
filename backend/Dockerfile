@@ -5,6 +5,7 @@ WORKDIR /app/backend
 RUN npm ci
 COPY backend/ ./
 COPY frontend/ /app/frontend/
+RUN npx prisma generate
 RUN npm test
 
 

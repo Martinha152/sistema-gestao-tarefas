@@ -1,33 +1,5 @@
 const API_URL = 'http://localhost:3000/api';
 
-// Função para alternar entre as telas de Login e Cadastro
-function alternarFormulario(tela) {
-    const loginForm = document.getElementById('login-form');
-    const cadastroForm = document.getElementById('cadastro-form');
-
-    if (tela === 'cadastro') {
-        loginForm.classList.add('hidden');
-        cadastroForm.classList.remove('hidden');
-    } else {
-        cadastroForm.classList.add('hidden');
-        loginForm.classList.remove('hidden');
-    }
-}
-
-// Simulação de eventos de envio dos formulários
-document.getElementById('formLogin').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const email = document.getElementById('login-email').value;
-    alert(`Login efetuado com sucesso para: ${email}`);
-});
-
-document.getElementById('formCadastro').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const nome = document.getElementById('cad-nome').value;
-    alert(`Conta criada com sucesso para ${nome}! Agora faça o login.`);
-    alternarFormulario('login');
-});
-
 function alternarFormulario(alvo) {
   const loginBox = document.getElementById('login-box');
   const cadastroBox = document.getElementById('cadastro-box');
@@ -115,10 +87,10 @@ if (formLogin) {
         return;
       }
 
-
       localStorage.setItem('token', dados.token);
       localStorage.setItem('utilizador', JSON.stringify(dados.utilizador));
       alert(`Bem-vindo(a), ${dados.utilizador.nome}!`);
+      window.location.replace('tarefa.html');
     } catch (erro) {
       console.error(erro);
       alert('Não foi possível conectar ao servidor.');
@@ -142,9 +114,13 @@ function headersAutenticados() {
 
 
 function mostrarTelaTarefas() {
-  document.getElementById('login-box')?.classList.add('hidden');
-  document.getElementById('cadastro-box')?.classList.add('hidden');
-  document.getElementById('tarefas-section')?.classList.remove('hidden');
+  const tarefasSection = document.getElementById('tarefas-section');
+  if (!tarefasSection) {
+    window.location.replace('tarefa.html');
+    return;
+  }
+
+  tarefasSection.classList.remove('hidden');
 }
 
 
@@ -153,9 +129,15 @@ function mostrarTelaLogin(limparSessao = false) {
     localStorage.removeItem('token');
     localStorage.removeItem('utilizador');
   }
+
+  if (!document.getElementById('login-box')) {
+    window.location.replace('index.html');
+    return;
+  }
+
   document.getElementById('tarefas-section')?.classList.add('hidden');
   document.getElementById('cadastro-box')?.classList.add('hidden');
-  document.getElementById('login-box')?.classList.remove('hidden');
+  document.getElementById('login-box').classList.remove('hidden');
 }
 
 
@@ -281,11 +263,6 @@ document.getElementById('btn-logout')?.addEventListener('click', () => {
 });
 
 
-// Ao carregar a página, se já houver token, carrega as tarefas automaticamente
-if (obterToken()) {
-  carregarTarefas();
-}
-
 function alternarFormulario(tela, doc = typeof document !== "undefined" ? document : null) {
   if (!doc) return;
   const loginBox = doc.getElementById("login-box");
@@ -331,37 +308,23 @@ function autenticarUsuario(email, senha) {
 }
 
 
-if (typeof document !== "undefined") {
-  document.addEventListener("DOMContentLoaded", () => {
-    const formLogin = document.getElementById("formLogin");
-    if (formLogin) {
-      formLogin.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const email = document.getElementById("login-email").value;
-        const senha = document.getElementById("login-senha").value;
-        const resultado = autenticarUsuario(email, senha);
-        if (resultado.autenticado) {
-          alert(`Login efetuado com sucesso para: ${resultado.usuario}`);
-        }
-      });
-    }
+function obterRotaSessao(doc, token) {
+  if (doc.getElementById('tarefas-section')) {
+    return token ? null : 'index.html';
+  }
+
+  return token ? 'tarefa.html' : null;
+}
 
 
-    const formCadastro = document.getElementById("formCadastro");
-    if (formCadastro) {
-      formCadastro.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const nome = document.getElementById("cad-nome").value;
-        const email = document.getElementById("cad-email").value;
-        const senha = document.getElementById("cad-senha").value;
-        const validacao = validarCadastro({ nome, email, senha });
-        if (validacao.valido) {
-          alert(`Conta criada com sucesso para ${nome}! Agora faça o login.`);
-          alternarFormulario("login");
-        }
-      });
-    }
-  });
+if (typeof document !== 'undefined') {
+  const token = obterToken();
+  const rota = obterRotaSessao(document, token);
+  if (rota) {
+    window.location.replace(rota);
+  } else if (token) {
+    carregarTarefas();
+  }
 }
 
 
@@ -371,5 +334,6 @@ if (typeof module !== "undefined" && module.exports) {
     validarEmail,
     validarCadastro,
     autenticarUsuario,
+    obterRotaSessao,
   };
 }

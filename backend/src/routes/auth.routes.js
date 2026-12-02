@@ -1,11 +1,11 @@
-const express = require('express');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const prisma = require('../db/prisma');
-const {
+import express from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import prisma from '../db/prisma.js';
+import {
   extrairCredenciaisRegisto,
   extrairCredenciaisLogin,
-} = require('../utils/normalizers');
+} from '../utils/normalizers.js';
 
 
 const router = express.Router();
@@ -95,4 +95,4 @@ router.post('/login', async (req, res, next) => {
 });
 
 
-module.exports = router;
+export default router;

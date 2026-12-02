@@ -15,7 +15,11 @@ global.document = bootstrapDom.window.document;
 global.localStorage = bootstrapDom.window.localStorage;
 
 const require = createRequire(import.meta.url);
-const { alternarFormulario, validarCadastro } = require("../../frontend/script.js");
+const {
+  alternarFormulario,
+  validarCadastro,
+  obterRotaSessao,
+} = require("../../frontend/script.js");
 
 
 function carregarDomIndex() {
@@ -87,4 +91,22 @@ test("Funcional 3: submissão válida do formulário de cadastro dispara alerta 
   assert.equal(mensagemAlerta, "Conta criada com sucesso para Diego Santana! Agora faça o login.");
   assert.equal(doc.getElementById("login-box").classList.contains("hidden"), false);
   assert.equal(doc.getElementById("cadastro-box").classList.contains("hidden"), true);
+});
+
+test("Sessão ativa na página de login direciona para tarefas sem esconder o login", () => {
+  const dom = carregarDomIndex();
+  const doc = dom.window.document;
+
+  assert.equal(obterRotaSessao(doc, "token-valido"), "tarefa.html");
+  assert.equal(doc.getElementById("login-box").classList.contains("hidden"), false);
+});
+
+test("Sem sessão na página de tarefas direciona de volta ao login", () => {
+  const tarefaHtmlPath = fileURLToPath(
+    new URL("../../frontend/tarefa.html", import.meta.url),
+  );
+  const html = fs.readFileSync(tarefaHtmlPath, "utf-8");
+  const dom = new JSDOM(html, { url: "http://localhost/tarefa.html" });
+
+  assert.equal(obterRotaSessao(dom.window.document, null), "index.html");
 });

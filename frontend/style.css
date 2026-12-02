@@ -22,29 +22,40 @@ body {
     max-width: 400px;
 }
 
+.login-container {
+    max-width: 900px;
+}
+
 .form-box h2 {
     margin-bottom: 20px;
     color: #333;
     text-align: center;
 }
 
-.container container-login {
-  display: flex;
-  width: 1000px;
-  height: 400px;
-  margin:  auto;
-  
+.container-login {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    min-height: 400px;
+    margin: auto;
+}
+
+.img-box,
+.container-login .form-box {
+    flex: 1;
+    min-width: 0;
 }
 
 .hidden {
     display: none;
 }
 
-
 .img-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Faz a imagem cobrir o espaço sem distorcer */
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
 }
 
 .input-group {
@@ -99,6 +110,23 @@ body {
     text-decoration: underline;
 }
 
-.hidden {
-    display: none;
+@media (max-width: 700px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        padding: 24px;
+    }
+
+    .login-container {
+        max-width: 480px;
+    }
+
+    .container-login {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .img-box img {
+        height: 180px;
+    }
 }
