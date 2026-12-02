@@ -10,11 +10,10 @@ on:
 
 jobs:
   test:
-
-   name: Integração Contínua (Testes)
+    name: Integração Contínua (Testes)
     runs-on: ubuntu-24.04
     steps:
-       - name: Clonar repositório
+      - name: Clonar repositório
         uses: actions/checkout@v4
 
       - name: Configurar Node.js
@@ -37,7 +36,8 @@ jobs:
     steps:
       - name: Clonar repositório
         uses: actions/checkout@v4
-        - name: Configurar Docker Buildx
+
+      - name: Configurar Docker Buildx
         uses: docker/setup-buildx-action@v3
 
       - name: Autenticar no Docker Hub
@@ -56,3 +56,4 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/sistema-gestao-tarefas:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/sistema-gestao-tarefas:${{ github.sha }}
+
