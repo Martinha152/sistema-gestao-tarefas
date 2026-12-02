@@ -1,0 +1,58 @@
+name: CI/CD - Testes e Docker Hub
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+
+   name: Integração Contínua (Testes)
+    runs-on: ubuntu-latest
+    steps:
+       - name: Clonar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar testes unitários e funcionais
+        run: npm test
+
+  build-and-push:
+    name: Entrega Contínua (Build e Push Docker Hub)
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositório
+        uses: actions/checkout@v4
+        - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Autenticar no Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build e Push da imagem Docker (estágio runtime)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          target: runtime
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/sistema-gestao-tarefas:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/sistema-gestao-tarefas:${{ github.sha }}
