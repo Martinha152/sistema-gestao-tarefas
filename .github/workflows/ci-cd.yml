@@ -12,7 +12,7 @@ jobs:
   test:
 
    name: Integração Contínua (Testes)
-    uns-on: ubuntu-24.04
+    runs-on: ubuntu-24.04
     steps:
        - name: Clonar repositório
         uses: actions/checkout@v4
