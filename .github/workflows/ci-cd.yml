@@ -28,12 +28,15 @@ jobs:
       - name: Executar testes unitários e funcionais
         working-directory: ./backend
         run: npm test
-
+  
   build-and-push:
-    name: Entrega Contínua (Build e Push Docker Hub)
+    name: Entrega Contínua (Build e Push GHCR)
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Clonar repositório
         uses: actions/checkout@v4
@@ -41,18 +44,20 @@ jobs:
       - name: Configurar Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Autenticar no Docker Hub
+      - name: Autenticar no GitHub Container Registry
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build e Push da imagem Docker (estágio runtime)
         uses: docker/build-push-action@v6
         with:
-          context: ./backend
-          file: ./backend/Dockerfile
+          context: .
+          file: ./Dockerfile
           target: runtime
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/sistema-gestao-tarefas:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/sistema-gestao-tarefas:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/sistema-gestao-tarefas:latest
+            ghcr.io/${{ github.repository_owner }}/sistema-gestao-tarefas:${{ github.sha }}
